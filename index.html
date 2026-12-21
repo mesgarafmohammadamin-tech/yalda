@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100b17">
+  <meta name="description" content="فال حافظ شب یلدا؛ نیت کن و فال خود را بخوان.">
+  <title>فال حافظ | شب یلدا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section class="hero" aria-label="صفحه اصلی فال حافظ شب یلدا">
+      <img class="hero-art" src="yalda-main.png" alt="تصویر شب یلدا با کتاب باز حافظ، انار، هندوانه و شمع">
+      <p class="book-prompt">برای گرفتن فال روی کتاب ضربه بزنید</p>
+      <button class="book-hotspot" id="draw" type="button" aria-label="برای گرفتن فال روی کتاب ضربه بزنید"></button>
+    </section>
+
+    <section class="result-wrap" id="result" hidden aria-live="polite">
+      <div class="result-heading">
+        <span class="ornament">✦ ❧ ✦</span>
+        <h1>فال شما</h1>
+        <p>غزل حافظ و تعبیر نیت شما</p>
+      </div>
+      <div class="fortune-grid">
+        <article class="fortune-card poem-card">
+          <h2>غزل فال حافظ</h2>
+          <div id="poem" class="poem"></div>
+        </article>
+        <article class="fortune-card interpretation-card">
+          <h2>تعبیر فال</h2>
+          <p id="interpretation"></p>
+        </article>
+      </div>
+      <div class="actions">
+        <button class="again" id="again" type="button">گرفتن فال تازه</button>
+      </div>
+    </section>
+  </main>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

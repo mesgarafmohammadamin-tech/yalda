@@ -1,0 +1,85 @@
+:root {
+  color-scheme: dark;
+  --gold: #f3c76b;
+  --gold-soft: #dba94e;
+  --ink: #321b12;
+  --wine: #681d25;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: #100b17; }
+body {
+  margin: 0;
+  min-width: 320px;
+  background: radial-gradient(ellipse at top, #21152b 0%, #100b17 70%);
+  color: #ffe8b5;
+  font-family: Vazirmatn, Tahoma, sans-serif;
+}
+.hero {
+  position: relative;
+  width: 100%;
+  max-width: 1648px;
+  margin: 0 auto;
+  line-height: 0;
+  overflow: hidden;
+  background: #100b17;
+}
+.hero-art { display: block; width: 100%; height: auto; }
+.book-prompt {
+  position: absolute; z-index: 2; top: 29.5%; left: 50%;
+  width: min(90%, 720px); transform: translateX(-50%); margin: 0;
+  color: #ffe3a0; text-align: center; direction: rtl;
+  font-size: clamp(13px, 2.15vw, 25px); font-weight: 800; line-height: 1.6;
+  text-shadow: 0 2px 5px #160b09, 0 0 14px rgba(255, 174, 48, .85);
+  pointer-events: none;
+}
+/* ناحیهٔ کلیک دقیقاً روی کتابِ داخل تصویر است؛ هیچ ورق‌زدنی وجود ندارد. */
+.book-hotspot {
+  position: absolute;
+  left: 24%;
+  top: 63%;
+  width: 55%;
+  height: 25%;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.book-hotspot:focus-visible { outline: 3px solid rgba(255, 215, 120, .9); outline-offset: -5px; }
+.result-wrap {
+  width: min(1120px, calc(100% - 28px));
+  margin: 28px auto 56px;
+  scroll-margin-top: 16px;
+  animation: appear .55s ease both;
+}
+.result-wrap[hidden] { display: none; }
+.result-heading { text-align: center; margin: 0 0 20px; }
+.result-heading .ornament { color: var(--gold); font-size: 24px; }
+.result-heading h1 { margin: 2px 0 0; color: var(--gold); font-size: clamp(26px, 5vw, 40px); text-shadow: 0 2px 15px #8a4c18; }
+.result-heading p { margin: 3px 0 0; color: #f5dca8; font-size: 14px; }
+.fortune-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; align-items: stretch; }
+.fortune-card {
+  color: var(--ink);
+  padding: clamp(18px, 3vw, 30px);
+  border: 2px solid #c99a50;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fff0cf, #ead1a0 58%, #f8e6bf);
+  box-shadow: 0 12px 32px rgba(0,0,0,.32), inset 0 0 0 5px rgba(255,255,255,.22);
+}
+.fortune-card h2 { margin: 0 0 16px; padding-bottom: 10px; text-align: center; color: var(--wine); font-size: 22px; border-bottom: 1px solid rgba(137,82,35,.45); }
+.poem { white-space: pre-line; text-align: center; font-size: 16px; line-height: 2.15; }
+.interpretation-card p { margin: 0; font-size: 16px; line-height: 2.15; text-align: justify; }
+.actions { text-align: center; margin-top: 22px; }
+.again { border: 1px solid #f1c56c; border-radius: 28px; padding: 11px 28px; background: linear-gradient(135deg, #8b2926, #54131b); color: #ffebbd; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 5px 16px rgba(0,0,0,.3); }
+.again:active { transform: translateY(1px); }
+@keyframes appear { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 700px) {
+  .book-hotspot { left: 24%; top: 63%; width: 55%; height: 25%; }
+  .result-wrap { width: min(100% - 22px, 560px); margin-top: 18px; margin-bottom: 36px; }
+  .fortune-grid { grid-template-columns: 1fr; gap: 13px; }
+  .fortune-card { padding: 18px 16px; border-radius: 14px; }
+  .fortune-card h2 { font-size: 20px; margin-bottom: 12px; }
+  .poem, .interpretation-card p { font-size: 15px; line-height: 2.05; }
+  .result-heading { margin-bottom: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
